@@ -182,6 +182,9 @@ orgs.newOrg('ecd.che', 'eclipse-che') {
         orgs.newRepoSecret('CHE_GITHUB_SSH_KEY') {
           value: "********",
         },
+        orgs.newRepoSecret('CHE_ISSUE_TRIAGE_WEBHOOK') {
+          value: "********",
+        },
         orgs.newRepoSecret('CHE_MAVEN_SETTINGS') {
           value: "********",
         },
@@ -830,6 +833,34 @@ orgs.newOrg('ecd.che', 'eclipse-che') {
         },
       ],
     },
+    orgs.newRepo('che-mcp-server') {
+      allow_merge_commit: true,
+      allow_update_branch: false,
+      delete_branch_on_merge: false,
+      dependabot_alerts_enabled: false,
+      secret_scanning: "disabled",
+      secret_scanning_push_protection: "disabled",
+      web_commit_signoff_required: false,
+      workflows+: {
+        actions_can_approve_pull_request_reviews: false,
+      },
+      secrets: [
+        orgs.newRepoSecret('NPM_TOKEN') {
+          value: "********",
+        },
+        orgs.newRepoSecret('QUAY_PASSWORD') {
+          value: "********",
+        },
+        orgs.newRepoSecret('QUAY_USERNAME') {
+          value: "********",
+        },
+      ],
+      variables: [
+        orgs.newRepoVariable('QUAY_ORG') {
+          value: "che-incubator",
+        },
+      ],
+    },
     orgs.newRepo('che-operator') {
       allow_merge_commit: true,
       allow_update_branch: false,
@@ -890,6 +921,12 @@ orgs.newOrg('ecd.che', 'eclipse-che') {
           value: "********",
         },
         orgs.newRepoSecret('MATTERMOST_WEBHOOK_URL') {
+          value: "********",
+        },
+        orgs.newRepoSecret('QUAY_CHE_INCUBATOR_PASSWORD') {
+          value: "********",
+        },
+        orgs.newRepoSecret('QUAY_CHE_INCUBATOR_USERNAME') {
           value: "********",
         },
         orgs.newRepoSecret('QUAY_ECLIPSE_CHE_OPERATOR_KUBERNETES_PASSWORD') {
@@ -1460,6 +1497,7 @@ orgs.newOrg('ecd.che', 'eclipse-che') {
     orgs.newRepo('che-workspace-client') {
       allow_merge_commit: true,
       allow_update_branch: false,
+      archived: true,
       code_scanning_default_languages+: [
         "javascript-typescript",
       ],
