@@ -315,7 +315,6 @@ orgs.newOrg('ecd.che', 'eclipse-che') {
         orgs.newBranchProtectionRule('main') {
           required_approving_review_count: null,
           required_status_checks+: [
-            "any:WIP",
             "build-and-test (20.x)"
           ],
           requires_pull_request: false,
@@ -957,9 +956,6 @@ orgs.newOrg('ecd.che', 'eclipse-che') {
       branch_protection_rules: [
         orgs.newBranchProtectionRule('main') {
           required_approving_review_count: null,
-          required_status_checks+: [
-            "any:WIP"
-          ],
           requires_pull_request: false,
         },
       ],
